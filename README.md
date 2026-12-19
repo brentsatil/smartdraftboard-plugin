@@ -164,16 +164,16 @@ the task. Your assistant provider receives tool results under its own policies.
 
 ## Review and packaging
 
-Version 1.11.0 includes five public review cases, three no-tool cases and
+Version 1.11.1 includes five public review cases, three no-tool cases and
 three starters. The first five positive cases and all negatives in
 `review-cases.json` mirror the manifest. The separate `staged_protected`
 checks cover account access, membership and saved data.
 
-Package the portable manifest, MCP configuration, referenced assets, skills,
-documentation, cases and license with `plugin.json` at the ZIP root. Keep the
-Claude-specific dotfiles in the Claude distribution. Never include credentials
-or real league data. The walkthrough is managed in the dashboard so a new
-upload cannot overwrite it with a recording of an earlier version.
+Claude tracks this repository and connects through `.mcp.json`. The portable
+`mcp.json` uses the same HTTPS endpoint. Preserve both files and all four
+skills when packaging the plugin. Keep client-specific OAuth settings in
+the separate OpenAI submission bundle. Never include credentials or real
+league data in a release.
 
 The MIT license applies to plugin files. Third-party data and the hosted service
 have separate terms.

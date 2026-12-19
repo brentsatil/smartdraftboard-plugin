@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "smartdraftboard",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "description": "Compare fantasy football and basketball players, rank draft picks and check trade values for NFL, NBA, FPL, AFL and NRL. Read your saved leagues with a linked account. Lineup planning requires Pro.",
   "author": {
     "name": "SmartDraftBoard",
@@ -109,7 +109,7 @@
         "commerce_description": "Public player research, value-only trade comparisons and enabled saved-league fact reads are Free. Full roster optimisation, roster-aware trades and NBA streaming require current Pro, including pasted or public Sleeper inputs. One website membership also covers MCP; MCP does not process payments."
       },
       "publication": {
-        "release_notes": "1.11.0 adds explicit OAuth discovery endpoints, three starter questions and five review cases that run without a linked account. It separates public player research from protected roster decisions and clarifies how to report unavailable projections and source dates."
+        "release_notes": "1.11.1 separates the portable server configuration from client-specific authentication settings. It includes three starter questions and five public review cases."
       },
       "onboardingSkill": "./skills/setup/SKILL.md"
     }
