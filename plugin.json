@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "smartdraftboard",
-  "version": "1.11.1",
+  "version": "1.11.2",
   "description": "Compare fantasy football and basketball players, rank draft picks and check trade values for NFL, NBA, FPL, AFL and NRL. Read your saved leagues with a linked account. Lineup planning requires Pro.",
   "author": {
     "name": "SmartDraftBoard",
@@ -39,8 +39,6 @@
         ],
         "websiteURL": "https://smartdraftboard.com",
         "privacyPolicyURL": "https://smartdraftboard.com/privacy-policy.html",
-        "composerIcon": "./assets/logo.png",
-        "logo": "./assets/logo.png",
         "defaultPrompt": [
           "Compare Josh Allen and Patrick Mahomes in NFL PPR. Include the period, sources, dates and uncertainty.",
           "Rank the top 10 NBA point guards by season value in ESPN points scoring. Include the data date.",
@@ -109,7 +107,7 @@
         "commerce_description": "Public player research, value-only trade comparisons and enabled saved-league fact reads are Free. Full roster optimisation, roster-aware trades and NBA streaming require current Pro, including pasted or public Sleeper inputs. One website membership also covers MCP; MCP does not process payments."
       },
       "publication": {
-        "release_notes": "1.11.1 separates the portable server configuration from client-specific authentication settings. It includes three starter questions and five public review cases."
+        "release_notes": "1.11.2 keeps the plugin package text-only, with four skills, three starter questions and public player research through the hosted MCP server."
       },
       "onboardingSkill": "./skills/setup/SKILL.md"
     }

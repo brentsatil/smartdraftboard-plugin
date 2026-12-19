@@ -164,7 +164,7 @@ the task. Your assistant provider receives tool results under its own policies.
 
 ## Review and packaging
 
-Version 1.11.1 includes five public review cases, three no-tool cases and
+Version 1.11.2 includes five public review cases, three no-tool cases and
 three starters. The first five positive cases and all negatives in
 `review-cases.json` mirror the manifest. The separate `staged_protected`
 checks cover account access, membership and saved data.
