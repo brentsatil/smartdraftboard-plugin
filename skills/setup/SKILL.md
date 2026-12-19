@@ -5,8 +5,10 @@ description: Help a new SmartDraftBoard user connect the plugin, choose a sport 
 
 # First useful SmartDraftBoard result
 
-Keep setup short. Aim for one real public comparison before suggesting account
-linking or advanced workflows. Follow `../fantasy-analysis/SKILL.md` for scoring,
+Keep setup short. When the user already asked for a ranking, player outlook
+or another supported task, go straight to that task. Do not run a comparison
+as a prerequisite. For a setup request without a task, try a public comparison.
+Follow `../fantasy-analysis/SKILL.md` for scoring,
 source dates, missing data and error recovery.
 
 1. Inspect the tools advertised in this conversation. If `compare_players` is
@@ -15,11 +17,10 @@ source dates, missing data and error recovery.
    [guided setup](https://smartdraftboard.com/assistant-plugin#start-here). Ask
    which assistant they use only if the conversation does not establish it.
    Do not claim that opening the guide or installing a package verifies tools.
-2. Reuse the user's sport, scoring and two players if provided. Otherwise ask
-   one compact question for those details, offering a concrete example such as
-   NBA ESPN points: Jalen Brunson versus Stephen Curry. For a user who explicitly
-   asks for a demo, name that example and its scoring before using it. Do not
-   silently assume the user's own league uses the example's settings.
+2. For an explicit demo or a connection check with no league details, use
+   Jalen Brunson and Stephen Curry in NBA ESPN points as a labelled example.
+   Otherwise reuse the user's sport, scoring and players. Ask
+   one question for any missing details. Never assign demo settings to their league.
 3. Call `compare_players` once with the selected sport, scoring and players.
    Public comparisons are Free and do not require a SmartDraftBoard account.
    Search only if the identities need clarification. If the client requires
@@ -40,6 +41,6 @@ source dates, missing data and error recovery.
 If installation is needed, use the [Claude guide](https://smartdraftboard.com/guides/claude-fantasy-plugin)
 or [ChatGPT guide](https://smartdraftboard.com/guides/chatgpt-fantasy-plugin).
 ChatGPT custom MCP setup must be created and installed, then selected with `@`
-in a Work chat. A custom MCP connection alone does not install this package's
+in a chat with plugin access. Choose Work if shown. A custom MCP connection alone does not install this package's
 skills. Packaged clients may offer a setup action; otherwise the user can ask
 “Help me get started with SmartDraftBoard.”

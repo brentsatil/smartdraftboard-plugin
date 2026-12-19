@@ -1,24 +1,38 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "smartdraftboard",
-  "version": "1.10.3",
-  "description": "Fantasy roster analysis and projections for NFL, NBA, FPL, Fantrax EPL/NBA, AFL and NRL.",
+  "version": "1.11.0",
+  "description": "Compare fantasy football and basketball players, rank draft picks and check trade values for NFL, NBA, FPL, AFL and NRL. Read your saved leagues with a linked account. Lineup planning requires Pro.",
   "author": {
     "name": "SmartDraftBoard",
     "url": "https://smartdraftboard.com"
   },
   "homepage": "https://smartdraftboard.com",
   "keywords": [
-    "fantasy-sports",
-    "rosters",
-    "projections"
+    "fantasy football",
+    "fantasy basketball",
+    "player projections",
+    "draft rankings",
+    "start or sit",
+    "trade values",
+    "waiver wire",
+    "NBA streaming",
+    "NFL",
+    "NBA",
+    "Fantasy Premier League",
+    "FPL",
+    "AFL",
+    "NRL",
+    "SuperCoach",
+    "Sleeper",
+    "Fantrax"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "SmartDraftBoard",
-        "shortDescription": "Your fantasy roster, explained",
-        "longDescription": "Compare fantasy players, analyze pasted rosters or public Sleeper leagues, and inspect available model backtests for NFL, NBA, FPL, Fantrax EPL/NBA, AFL and NRL. Read-only tools report scoring-specific projections, original source dates, uncertainty and missing-data warnings. When advertised, the NBA daily streaming planner compares supplied add/drop candidates by usable starts and net projected points. Link your SmartDraftBoard account to inspect your owned saved leagues. Analysis depends on account access, supported scoring and sufficient evidence. The integration cannot change lineups, submit trades or place bets.",
+        "shortDescription": "Fantasy rankings & trade value",
+        "longDescription": "Deciding who to start, draft or trade? Compare two to four players, rank a position or check a trade’s value without linking a SmartDraftBoard account. See the scoring system, available projections, source dates and gaps behind each answer.\n\nCovers NFL fantasy football, NBA fantasy basketball, Fantasy Premier League (FPL), AFL and NRL, including supported Sleeper, Fantrax and SuperCoach formats.\n\nLink your account to read your saved leagues. Lineup optimisation, roster-specific trades, weekly recommendations for saved leagues and daily NBA streaming plans require an eligible membership and supported league settings. All tools are read-only. They cannot change a lineup, submit a trade or place a bet.",
         "developerName": "SmartDraftBoard",
         "capabilities": [
           "Read"
@@ -28,9 +42,9 @@
         "composerIcon": "./assets/logo.png",
         "logo": "./assets/logo.png",
         "defaultPrompt": [
-          "Compare Josh Allen and Patrick Mahomes in NFL PPR with source dates and uncertainty.",
-          "Analyze my FPL squad and explain the legal starting formation and missing information.",
-          "Show the top 10 NBA guards in ESPN points scoring."
+          "Compare Josh Allen and Patrick Mahomes in NFL PPR. Include the period, sources, dates and uncertainty.",
+          "Rank the top 10 NBA point guards by season value in ESPN points scoring. Include the data date.",
+          "Show Erling Haaland’s FPL outlook. Which fixtures, availability and gameweek projection are on file?"
         ],
         "supportURL": "https://smartdraftboard.com/contact",
         "termsOfServiceURL": "https://smartdraftboard.com/terms",
@@ -40,34 +54,34 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Compare NFL quarterbacks",
-              "prompt": "Compare Josh Allen and Patrick Mahomes in NFL PPR. Include data dates, sources and uncertainty.",
+              "description": "Compare two NFL quarterbacks in PPR",
+              "prompt": "Compare Josh Allen and Patrick Mahomes in NFL PPR. Include the period, sources, dates and uncertainty.",
               "tools_triggered": "compare_players",
-              "expected_behavior": "Resolve both players, report supported projections and uncertainty, and disclose missing data."
+              "expected_behavior": "Show both quarterbacks in PPR, the returned period and the basis of each estimate. Identify season rates if used instead of weekly projections. Credit the sources, give the model date if known and flag missing evidence. Report uncertainty only when the tool provides it."
             },
             {
-              "description": "Analyze a pasted roster",
-              "prompt": "Analyze my NFL PPR roster: Josh Allen, Bijan Robinson, Jahmyr Gibbs, CeeDee Lamb, Ja’Marr Chase, Brock Bowers.",
-              "tools_triggered": "analyze_roster",
-              "expected_behavior": "Require a linked account and current Pro before reading or calculating roster decisions. For eligible Pro users, build a legal suggested lineup, identify empty seats and gaps, and make no league changes. Otherwise show the account-link or upgrade step without computing a decision."
-            },
-            {
-              "description": "NBA position rankings",
-              "prompt": "Show the top 10 NBA point guards in ESPN points scoring.",
+              "description": "Rank NBA point guards by season value",
+              "prompt": "Rank the top 10 NBA point guards by season value in ESPN points scoring. Include the data date.",
               "tools_triggered": "rankings",
-              "expected_behavior": "Use sport nba, scoring espn_points and PG; show dated rankings with attribution."
+              "expected_behavior": "Use NBA, espn_points, PG, season and limit 10. List the returned PG-eligible players in rank order with their season values and source date or state that the date is unknown. Do not present the values as weekly points."
             },
             {
-              "description": "Find a football player",
-              "prompt": "Find Erling Haaland in your FPL player data and show his outlook.",
-              "tools_triggered": "search_players, player_outlook",
-              "expected_behavior": "Resolve identity and provide FPL outlook, actual fixtures and availability; disclose unavailable predictions."
+              "description": "Check one Fantasy Premier League player",
+              "prompt": "Show Erling Haaland’s FPL outlook. Which fixtures, availability and gameweek projection are on file?",
+              "tools_triggered": "player_outlook",
+              "expected_behavior": "Look up Erling Haaland directly using football and fpl. Identify the gameweek and any listed opponents. Distinguish season points from the gameweek forecast. State when the projection, availability or source date is unknown. Do not infer fitness or a zero score from missing data."
             },
             {
-              "description": "Inspect model evidence",
-              "prompt": "Show the available FPL model accuracy and explain what the measured error means.",
+              "description": "Compare NBA trade values without a roster",
+              "prompt": "In NBA ESPN points, compare trade values only. I give Jalen Brunson and get Stephen Curry. Skip lineup analysis.",
+              "tools_triggered": "evaluate_trade",
+              "expected_behavior": "Send Brunson in give and Curry in get, using nba and espn_points. Omit roster and sleeper. Report each available rest-of-season value over replacement and any injury caveats. If a value is missing say why. Do not claim lineup impact, recommend a transaction or submit a trade."
+            },
+            {
+              "description": "Explain measured FPL forecast error",
+              "prompt": "What was the FPL model’s mean absolute error in the latest available backtest? Explain the units and sample size.",
               "tools_triggered": "model_accuracy",
-              "expected_behavior": "Read stored backtest evidence, explain its date and limitations, and report unavailable evidence honestly."
+              "expected_behavior": "Use football and fpl. Report the latest evaluated season, mean absolute error in FPL points per player-gameweek, number of predictions and available data date. Explain that this is average absolute error on past predictions. State any limits on coverage and avoid claiming future accuracy."
             }
           ],
           "negative": [
@@ -92,11 +106,10 @@
           ]
         },
         "commerce": false,
-        "demo_recording_url": "https://github.com/brentsatil/smartdraftboard-plugin/releases/download/v1.10.2/smartdraftboard-review-walkthrough-v1.10.2.mp4",
         "commerce_description": "Public player research, value-only trade comparisons and enabled saved-league fact reads are Free. Full roster optimisation, roster-aware trades and NBA streaming require current Pro, including pasted or public Sleeper inputs. One website membership also covers MCP; MCP does not process payments."
       },
       "publication": {
-        "release_notes": "1.10.2 updates the reviewer recording reference. The planned walkthrough labels captured ChatGPT Work Free QA separately from direct reviewer OAuth/MCP protocol evidence. Reviewer-prepared Pro and synthetic-league flows and live OAuth PKCE were verified separately. The MCP tools/list response advertised 17 tools, and 8 selected direct MCP cases were executed. These checks do not establish dedicated reviewer UI authentication or portable-package installation. Tool contracts, read-only scopes, authentication, account entitlements and mixed public/OAuth settings are unchanged. No OpenAI directory approval is claimed."
+        "release_notes": "1.11.0 adds explicit OAuth discovery endpoints, three starter questions and five review cases that run without a linked account. It separates public player research from protected roster decisions and clarifies how to report unavailable projections and source dates."
       },
       "onboardingSkill": "./skills/setup/SKILL.md"
     }

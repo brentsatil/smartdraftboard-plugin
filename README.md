@@ -1,24 +1,43 @@
 # SmartDraftBoard
 
-Fantasy football and fantasy basketball tools. Compare NFL and NBA players for
-free, check projections and trade values, or plan NBA streaming with Pro.
-SmartDraftBoard also supports Fantasy Premier League (FPL), AFL and NRL.
-Public player research and value-only trade comparisons need no
-SmartDraftBoard account. Full roster analysis requires current Pro for personalised
-roster optimisation and trade lineup impact, including pasted rosters and public
-Sleeper inputs. Linked Free accounts retain saved-league fact reads.
-One Pro membership covers the app and MCP. Directory approval is separate.
+Compare players, rank draft picks and check fantasy trade values in ChatGPT,
+Claude or a compatible MCP client. Public research covers NFL, NBA, Fantasy
+Premier League (FPL), AFL and NRL. Start without an account, API key or roster.
+
+[Set up ChatGPT](https://smartdraftboard.com/assistant-plugin?client=chatgpt#start-here) ·
+[Set up Claude](https://smartdraftboard.com/assistant-plugin?client=claude#start-here) ·
+[Choose a prompt for your sport](https://smartdraftboard.com/guides/fantasy-ai-prompts)
+
+## Try a question
+
+- Compare Josh Allen and Patrick Mahomes in NFL PPR. Include the period, sources, dates and uncertainty.
+- Rank the top 10 NBA point guards by season value in ESPN points scoring. Include the data date.
+- Show Erling Haaland’s FPL outlook. Which fixtures, availability and gameweek projection are on file?
+- In NBA ESPN points, compare trade values only. I give Jalen Brunson and get Stephen Curry. Skip lineup analysis.
+- What was the FPL model’s mean absolute error in the latest available backtest? Explain the units and sample size.
+
+Check the tool result for the scoring system, time period and original data
+date. A player can have a scheduled game and no published projection.
+
+| What you want to do | SmartDraftBoard access |
+| --- | --- |
+| Compare players, rank a position or compare trade values | No account |
+| Read your saved leagues and roster facts | Linked account, including Free |
+| Optimise a lineup, evaluate roster impact or plan NBA streams | Linked Pro account and supported settings |
+
+Pasted rosters and public Sleeper leagues follow the same access rules.
+All tools are read-only. They cannot submit a trade or change a lineup.
 
 ## Connect
 
-Use **https://smartdraftboard.com/api/mcp** as a remote MCP server. Public tools
-work anonymously. The server uses stateless Streamable HTTP and JSON responses.
-POST is supported; GET and DELETE intentionally return 405.
+If SmartDraftBoard is already installed, select it in your chat. In ChatGPT
+type `@` and choose SmartDraftBoard. Choose Work if you see separate Chat
+and Work options. In Claude, enable the connector in your conversation.
 
-In Claude, add a custom connector with this URL under Customize → Connectors.
-In ChatGPT, add a custom MCP server from your workspace's available plugin or
-connector settings. Availability depends on the host's plan and administrator
-settings. A custom connection does not imply approval in either public directory.
+For a custom connection, use **https://smartdraftboard.com/api/mcp**.
+In ChatGPT web, choose Plugins → + → Add custom MCP server, create the
+connection and install it. In Claude, use Customize → Connectors. Availability
+depends on your workspace. A custom server provides the tools only.
 
 For Claude Code, clone this package and run:
 
@@ -29,90 +48,13 @@ claude --plugin-dir /absolute/path/to/smartdraftboard-plugin
 Claude reads `.claude-plugin/plugin.json` and `.mcp.json`. Portable plugin clients
 read `plugin.json` and `mcp.json`. Both load the skills under `skills/`.
 
-Use the [Claude setup guide](https://smartdraftboard.com/guides/claude-fantasy-plugin)
-or [ChatGPT setup guide](https://smartdraftboard.com/guides/chatgpt-fantasy-plugin),
-then try a [fantasy prompt for your sport](https://smartdraftboard.com/guides/fantasy-ai-prompts).
-For exact arguments and failure recovery, see [tool workflows](docs/tool-workflows.md).
+With the package installed, ask “Help me get started with SmartDraftBoard.”
+In Claude Code you can also run `/smartdraftboard:setup`,
+`/smartdraftboard:fantasy-analysis`, `/smartdraftboard:league-briefing` or
+`/smartdraftboard:nba-streaming`. See [Claude setup](docs/claude-connector.md)
+and [tool workflows](docs/tool-workflows.md) for scoring examples and recovery.
 
-## Version 1.10.2 — reviewer recording reference
-
-This metadata-only release points the review manifest to a v1.10.2 walkthrough
-asset. Its captured ChatGPT Work Free QA and direct reviewer OAuth/MCP protocol
-evidence are labelled as separate forms of verification. Reviewer-prepared Pro
-and synthetic-league flows and live OAuth PKCE were verified separately. The MCP
-tools/list response advertised 17 tools, and 8 selected direct MCP cases were
-executed. Those checks do not establish dedicated reviewer UI
-authentication or installation of the portable package. Verify that the release
-asset is accessible and matches these labels before submission. Tool contracts,
-authentication, read-only scopes and account entitlements are unchanged. No
-OpenAI directory approval is claimed.
-
-## Version 1.10.1 — directory metadata correction
-
-The directory description and starter prompts explain available functions,
-account access and evidence limits without subscription offers. This package
-retains guided setup and the existing mixed public/OAuth connection settings.
-The accompanying MCP service update withholds weekly advice when required
-selected projection, availability or fixture evidence is unverifiable, expired
-or mismatched, including cached responses. Known original source dates and
-limits remain visible. Coverage depends on retained provider evidence; this
-release does not establish complete coverage for every sport or provider.
-Uploading the package does not deploy that service update. The hosted service
-and each directory review have separate release states.
-
-## Version 1.10 — easier setup and first use
-
-Open [guided setup](https://smartdraftboard.com/assistant-plugin#start-here),
-choose Claude or ChatGPT, connect, and copy a first question for your sport.
-Public comparisons need no SmartDraftBoard account, API key or league import.
-In ChatGPT, create and install the custom plugin, then select it with `@` in a
-Work chat. Custom-connection availability depends on your account/workspace.
-
-With this package installed, run its setup action where supported, or ask
-“Help me get started with SmartDraftBoard.” The included `setup` skill reuses
-an existing connection and guides a first public tool result. An MCP-only
-connection does not include packaged skills. Check the actual tool response;
-opening a guide or copying a prompt is not proof that the connection works.
-
-## Version 1.9 — better player discovery and recovery
-
-The matching MCP service supports source aliases, initials, team/position hints
-and small spelling errors in player search. Results distinguish spelling
-suggestions from exact identities, and sort by name relevance rather than player
-value. Known-player comparisons can go directly to `compare_players`.
-
-Tool failures carry an error code, a correction or retry action, and no decision
-data. Ambiguous names include candidate identities; unsupported scoring names
-include the accepted presets. Busy and temporary failures provide a retry delay.
-OAuth challenges and Free/Pro boundaries stay intact. The server must be deployed
-for these response fields to appear; updating this package alone does not update
-the hosted service. These improvements make no new prediction-accuracy claim.
-
-## Version 1.8 — focused Claude workflows
-
-Three skills route player research, saved-league briefings and NBA streaming to
-appropriate tools. They preserve actual league settings, explain evidence gaps,
-and distinguish projections from completed-game scores. The Claude manifest now
-uses the bundled SmartDraftBoard logo. Model calculations and access scopes are
-unchanged; this release makes no new accuracy claim.
-
-In Claude Code, invoke `/smartdraftboard:fantasy-analysis`,
-`/smartdraftboard:league-briefing` or `/smartdraftboard:nba-streaming`. In other
-Claude surfaces, ask naturally; availability follows the installed plugin and
-connector. A connector alone supplies tools, while the plugin supplies these
-workflows too.
-
-See [Claude connection setup](docs/claude-connector.md) for account linking,
-verification and troubleshooting. The public plugin and the standalone connector
-have separate directory review states.
-
-## Try it
-
-- Compare Josh Allen and Patrick Mahomes in NFL PPR, with dates and uncertainty.
-- With Pro: analyze my pasted roster and explain empty lineup seats.
-- Show the top 10 NBA point guards in ESPN points scoring.
-- Find Erling Haaland and show his FPL outlook.
-- Show available FPL model accuracy and explain its limitations.
+## Supported tools
 
 The public research tools are `compare_players`, `player_outlook`, `rankings`,
 `evaluate_trade`, `weekly_decisions`, `injury_report`, `latest_news`,
@@ -127,7 +69,7 @@ NFL scoring supports PPR, half PPR and standard. NBA supports points, ESPN point
 SuperCoach; football supports FPL and supplied Fantrax EPL points rules. A public Sleeper league can supply its own supported
 scoring and lineup settings. Ambiguous names require clarification.
 
-## Version 1.6 — NBA daily streaming planner
+## NBA daily streaming
 
 `plan_nba_streams` is a Pro decision tool that compares one supplied add/drop
 against holding your roster. Active linked Free accounts can use
@@ -151,7 +93,7 @@ not include rest-of-season drop value. Only use the tool when the connected serv
 advertises it. Installing a package does not change the hosted service or grant
 account access; use the browser authorization flow to link your own account.
 
-## Version 1.4
+## Fantrax scoring
 
 Fantrax EPL and NBA settings are supported by comparisons, outlooks, rankings,
 roster/trade analysis, weekly decisions and accuracy queries. Supply `platform:
@@ -165,7 +107,7 @@ uncertainty are not available; reference backtests do not validate league scorin
 The app's football Fantrax GAMM column and drawer use the same scorer. No
 private Fantrax account access or MLB/NHL/NFL Fantrax integration is claimed.
 
-## Version 1.3
+## Model accuracy
 
 `model_accuracy` accepts scoring and platform. AFL Fantasy has its own benchmark;
 FPL Classic, Draft and default Fantrax remain scoring aliases. NFL and NBA host
@@ -183,7 +125,7 @@ A frozen-default, four-season test measured 0.45% lower MAE over 40,383 forecast
 reserved confirmation seasons improved 0.37%. This is a modest FPL-specific
 historical gain, not proof of future or other-sport improvement.
 
-## Version 1.1
+## Roster settings and uncertainty
 
 Pasted NFL/NBA rosters can include exact `lineupSlots`, including SUPERFLEX and
 NBA G/F/UTIL. The result identifies whether seats came from a connected league,
@@ -215,40 +157,28 @@ its availability follows the server rollout, not the package version.
 
 Only send player names, scoring settings and public league references needed for
 the task. Your assistant provider receives tool results under its own policies.
-[Privacy](https://smartdraftboard.com/privacy-policy) ·
+[Privacy](https://smartdraftboard.com/privacy-policy.html) ·
 [Terms](https://smartdraftboard.com/terms) ·
 [Support](https://smartdraftboard.com/contact) ·
 [Setup guide](https://smartdraftboard.com/assistant-plugin)
 
 ## Review and packaging
 
-Version 1.10.1 corrected subscription wording that later releases reintroduced
-into the public directory description and starter prompts. The OpenAI manifest
-contains exactly five positive and three negative review cases.
-`review-cases.json` retains the broader public regression collection, including
-Fantrax coverage and linked-access cases. Entitlement requirements remain in the
-skills and factual review metadata.
+Version 1.11.0 includes five public review cases, three no-tool cases and
+three starters. The first five positive cases and all negatives in
+`review-cases.json` mirror the manifest. The separate `staged_protected`
+checks cover account access, membership and saved data.
 
-The v1.10.2 recording URL reserves a release asset for a reviewer walkthrough.
-The captured ChatGPT Work Free QA and direct reviewer OAuth/MCP protocol evidence
-must be labelled separately in the recording. Verify the uploaded asset and URL
-before using this package for review. Neither evidence set proves dedicated
-reviewer UI authentication or installation of this portable package.
+Package the portable manifest, MCP configuration, referenced assets, skills,
+documentation, cases and license with `plugin.json` at the ZIP root. Keep the
+Claude-specific dotfiles in the Claude distribution. Never include credentials
+or real league data. The walkthrough is managed in the dashboard so a new
+upload cannot overwrite it with a recording of an earlier version.
 
-Public player-research cases need no account. The pasted-roster review case
-requires a dedicated synthetic account with the applicable permissions. Use
-sample inputs and sample leagues, and keep reviewer credentials and private
-access instructions outside this package. Run the submitted cases in the
-intended clients before claiming client verification.
+The MIT license applies to plugin files. Third-party data and the hosted service
+have separate terms.
 
-Zip the contents of this directory, including hidden files, with `plugin.json`
-at the archive root. Do not include application source, credentials, logs or
-customer data. Each public directory has a separate review process; this package
-alone does not publish a listing.
-
-The MIT license applies to plugin files, not third-party data or the hosted service.
-
-## Optional account access (1.7.0)
+## Optional account access
 
 Production enables `ASSISTANT_PRO_ENABLED`. Removing this flag returns the server
 to ten public tools. With the rollout enabled,

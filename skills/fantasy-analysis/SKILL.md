@@ -1,6 +1,6 @@
 ---
 name: fantasy-analysis
-description: Analyze fantasy rosters, compare players, evaluate trades and read projections, injury reports or news with SmartDraftBoard for NFL, NBA, Premier League FPL or Fantrax, AFL and NRL. Use for a pasted roster, a roster screenshot or a user-supplied public Sleeper league. Excludes betting, account changes and placing roster transactions.
+description: Compare fantasy players for start/sit decisions, rank draft picks or waiver targets, check trade values, projections, injuries, news and model accuracy with SmartDraftBoard for NFL, NBA, Premier League FPL or Fantrax, AFL and NRL. Use for a pasted roster, a roster screenshot or a user-supplied public Sleeper league. Excludes betting, account changes and placing roster transactions.
 ---
 
 # SmartDraftBoard fantasy analysis
@@ -64,6 +64,19 @@ run the requested analysis with the user's scoring before comparing values.
 | Current availability designations | `injury_report` |
 | Recent headlines and original links | `latest_news` |
 | How well has the model predicted scores? | `model_accuracy` |
+
+For one known name, call `player_outlook` directly. Show each listed fixture.
+A missing injury designation cannot confirm fitness. When the period forecast
+is missing, report the gap before discussing form or season points.
+
+For `rankings`, request `horizon: "season"` for draft value and `"week"` for
+this period. Use the returned horizon, position eligibility and rank order.
+NBA point guards use `position: "PG"`. ESPN points use `scoring: "espn_points"`.
+Only use `"keeper"` for AFL keeper or dynasty rankings when advertised.
+For value-only trades, omit both `roster` and `sleeper`, even as empty inputs.
+Keep give and get in the user's direction. Report available values separately
+from a withheld verdict. Never submit transactions or turn a request to place
+a bet into a fantasy lookup.
 
 Establish sport and scoring from the conversation. Use `football` for Premier League FPL or Fantrax.
 Ask only for missing details that change the decision. If using a default scoring

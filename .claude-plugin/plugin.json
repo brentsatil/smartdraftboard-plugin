@@ -1,7 +1,7 @@
 {
   "name": "smartdraftboard",
-  "version": "1.10.3",
-  "description": "Fantasy football and fantasy basketball tools. Compare NFL and NBA players for free, check projections and trade values, or plan NBA streaming with Pro.",
+  "version": "1.11.0",
+  "description": "Compare fantasy football and basketball players, rank draft picks and check trade values for NFL, NBA, FPL, AFL and NRL. Read your saved leagues with a linked account. Lineup planning requires Pro.",
   "author": {
     "name": "SmartDraftBoard",
     "url": "https://smartdraftboard.com"
@@ -19,10 +19,20 @@
     "fantasy football",
     "fantasy basketball",
     "player projections",
-    "trade analysis",
+    "draft rankings",
+    "start or sit",
+    "trade values",
+    "waiver wire",
     "NBA streaming",
+    "NFL",
+    "NBA",
+    "Fantasy Premier League",
     "FPL",
-    "SuperCoach"
+    "AFL",
+    "NRL",
+    "SuperCoach",
+    "Sleeper",
+    "Fantrax"
   ],
   "icon": "./assets/logo.png",
   "license": "MIT"
