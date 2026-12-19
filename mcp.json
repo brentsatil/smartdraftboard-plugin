@@ -3,25 +3,7 @@
   "mcpServers": {
     "smartdraftboard": {
       "type": "streamable-http",
-      "url": "https://smartdraftboard.com/api/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "mixed",
-            "client": {
-              "mode": "dcr"
-            },
-            "resource": "https://smartdraftboard.com/api/mcp",
-            "baseScopes": [
-              "assistant:profile:read",
-              "assistant:leagues:read"
-            ],
-            "authorizationUrl": "https://smartdraftboard.com/api/assistant/oauth/authorize",
-            "tokenUrl": "https://smartdraftboard.com/api/assistant/oauth/token",
-            "registrationUrl": "https://smartdraftboard.com/api/assistant/oauth/register"
-          }
-        }
-      }
+      "url": "https://smartdraftboard.com/api/mcp"
     }
   }
 }
